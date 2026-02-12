@@ -1,0 +1,815 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY rflp "http://www.2025-systems-engineering.org/rflp#" >
+    <!ENTITY dc "http://purl.org/dc/elements/1.1/" >
+]>
+
+<rdf:RDF xmlns="http://www.2025-systems-engineering.org/rflp#"
+     xml:base="http://www.2025-systems-engineering.org/rflp"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:rflp="http://www.2025-systems-engineering.org/rflp#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+
+    <!-- =========================================== -->
+    <!-- Ontology Declaration                        -->
+    <!-- =========================================== -->
+
+    <owl:Ontology rdf:about="http://www.2025-systems-engineering.org/rflp">
+        <rdfs:label>RFLP Systems Engineering Ontology</rdfs:label>
+        <rdfs:comment>A comprehensive OWL2 EL compliant ontology covering the four RFLP domains of Systems Engineering: Requirements, Functional, Logical, and Physical.</rdfs:comment>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dc:creator>RFLP Ontology Project</dc:creator>
+        <dc:date>2026-02-12</dc:date>
+    </owl:Ontology>
+
+    <!-- =========================================== -->
+    <!-- Object Properties                           -->
+    <!-- =========================================== -->
+
+    <!-- satisfies: Function -> Requirement -->
+    <owl:ObjectProperty rdf:about="&rflp;satisfies">
+        <rdfs:label>satisfies</rdfs:label>
+        <rdfs:comment>Indicates that a function satisfies a requirement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Function"/>
+        <rdfs:range rdf:resource="&rflp;Requirement"/>
+    </owl:ObjectProperty>
+
+    <!-- derivedFrom: Requirement -> Requirement (transitive) -->
+    <owl:ObjectProperty rdf:about="&rflp;derivedFrom">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label>derived from</rdfs:label>
+        <rdfs:comment>Indicates that a requirement is derived from another requirement. Transitive.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&rflp;Requirement"/>
+    </owl:ObjectProperty>
+
+    <!-- allocatedTo: Function -> LogicalElement -->
+    <owl:ObjectProperty rdf:about="&rflp;allocatedTo">
+        <rdfs:label>allocated to</rdfs:label>
+        <rdfs:comment>Indicates that a function is allocated to a logical element.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Function"/>
+        <rdfs:range rdf:resource="&rflp;LogicalElement"/>
+    </owl:ObjectProperty>
+
+    <!-- implementedBy: LogicalElement -> PhysicalElement -->
+    <owl:ObjectProperty rdf:about="&rflp;implementedBy">
+        <rdfs:label>implemented by</rdfs:label>
+        <rdfs:comment>Indicates that a logical element is implemented by a physical element.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:range rdf:resource="&rflp;PhysicalElement"/>
+    </owl:ObjectProperty>
+
+    <!-- verifiedBy: Requirement -> Verification -->
+    <owl:ObjectProperty rdf:about="&rflp;verifiedBy">
+        <rdfs:label>verified by</rdfs:label>
+        <rdfs:comment>Indicates that a requirement is verified by a verification activity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&rflp;Verification"/>
+    </owl:ObjectProperty>
+
+    <!-- hasSubFunction: Function -> Function (transitive) -->
+    <owl:ObjectProperty rdf:about="&rflp;hasSubFunction">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label>has sub-function</rdfs:label>
+        <rdfs:comment>Indicates functional decomposition. Transitive.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Function"/>
+        <rdfs:range rdf:resource="&rflp;Function"/>
+    </owl:ObjectProperty>
+
+    <!-- hasSubComponent: PhysicalElement -> PhysicalElement (transitive) -->
+    <owl:ObjectProperty rdf:about="&rflp;hasSubComponent">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label>has sub-component</rdfs:label>
+        <rdfs:comment>Indicates physical decomposition. Transitive.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;PhysicalElement"/>
+        <rdfs:range rdf:resource="&rflp;PhysicalElement"/>
+    </owl:ObjectProperty>
+
+    <!-- hasLogicalPart: LogicalElement -> LogicalElement (transitive) -->
+    <owl:ObjectProperty rdf:about="&rflp;hasLogicalPart">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label>has logical part</rdfs:label>
+        <rdfs:comment>Indicates logical decomposition. Transitive.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:range rdf:resource="&rflp;LogicalElement"/>
+    </owl:ObjectProperty>
+
+    <!-- hasPort: SystemsEngineeringEntity -> Port -->
+    <owl:ObjectProperty rdf:about="&rflp;hasPort">
+        <rdfs:label>has port</rdfs:label>
+        <rdfs:comment>Indicates that an element has a port.</rdfs:comment>
+        <rdfs:range rdf:resource="&rflp;Port"/>
+    </owl:ObjectProperty>
+
+    <!-- connectedTo: Port -> Port -->
+    <owl:ObjectProperty rdf:about="&rflp;connectedTo">
+        <rdfs:label>connected to</rdfs:label>
+        <rdfs:comment>Indicates that a port is connected to another port.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Port"/>
+        <rdfs:range rdf:resource="&rflp;Port"/>
+    </owl:ObjectProperty>
+
+    <!-- hasFlow: SystemsEngineeringEntity -> Flow -->
+    <owl:ObjectProperty rdf:about="&rflp;hasFlow">
+        <rdfs:label>has flow</rdfs:label>
+        <rdfs:comment>Indicates that an element carries a flow.</rdfs:comment>
+        <rdfs:range rdf:resource="&rflp;Flow"/>
+    </owl:ObjectProperty>
+
+    <!-- hasInterface: SystemsEngineeringEntity -> Interface -->
+    <owl:ObjectProperty rdf:about="&rflp;hasInterface">
+        <rdfs:label>has interface</rdfs:label>
+        <rdfs:comment>Indicates that an element owns an interface.</rdfs:comment>
+        <rdfs:range rdf:resource="&rflp;Interface"/>
+    </owl:ObjectProperty>
+
+    <!-- realizedBy: LogicalElement -> PhysicalElement -->
+    <owl:ObjectProperty rdf:about="&rflp;realizedBy">
+        <rdfs:label>realized by</rdfs:label>
+        <rdfs:comment>Indicates that a logical element is realized by a physical element.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:range rdf:resource="&rflp;PhysicalElement"/>
+    </owl:ObjectProperty>
+
+    <!-- traces: TraceabilityLink -> SystemsEngineeringEntity -->
+    <owl:ObjectProperty rdf:about="&rflp;traces">
+        <rdfs:label>traces</rdfs:label>
+        <rdfs:comment>General traceability from a traceability link to any systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;TraceabilityLink"/>
+        <rdfs:range rdf:resource="&rflp;SystemsEngineeringEntity"/>
+    </owl:ObjectProperty>
+
+    <!-- hasInput: Function -> Flow -->
+    <owl:ObjectProperty rdf:about="&rflp;hasInput">
+        <rdfs:label>has input</rdfs:label>
+        <rdfs:comment>Indicates a function's input flow.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Function"/>
+        <rdfs:range rdf:resource="&rflp;Flow"/>
+    </owl:ObjectProperty>
+
+    <!-- hasOutput: Function -> Flow -->
+    <owl:ObjectProperty rdf:about="&rflp;hasOutput">
+        <rdfs:label>has output</rdfs:label>
+        <rdfs:comment>Indicates a function's output flow.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Function"/>
+        <rdfs:range rdf:resource="&rflp;Flow"/>
+    </owl:ObjectProperty>
+
+    <!-- hasBehavior: SystemsEngineeringEntity -> Behavior -->
+    <owl:ObjectProperty rdf:about="&rflp;hasBehavior">
+        <rdfs:label>has behavior</rdfs:label>
+        <rdfs:comment>Indicates that an element has a behavioral specification.</rdfs:comment>
+        <rdfs:range rdf:resource="&rflp;Behavior"/>
+    </owl:ObjectProperty>
+
+    <!-- hasRequirement: System -> Requirement -->
+    <owl:ObjectProperty rdf:about="&rflp;hasRequirement">
+        <rdfs:label>has requirement</rdfs:label>
+        <rdfs:comment>Indicates that a system has a requirement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;System"/>
+        <rdfs:range rdf:resource="&rflp;Requirement"/>
+    </owl:ObjectProperty>
+
+    <!-- ownedBy: Requirement -> Stakeholder -->
+    <owl:ObjectProperty rdf:about="&rflp;ownedBy">
+        <rdfs:label>owned by</rdfs:label>
+        <rdfs:comment>Indicates that a requirement is owned by a stakeholder.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&rflp;Stakeholder"/>
+    </owl:ObjectProperty>
+
+    <!-- partOf: various -> various (transitive, reflexive) -->
+    <owl:ObjectProperty rdf:about="&rflp;partOf">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdf:type rdf:resource="&owl;ReflexiveProperty"/>
+        <rdfs:label>part of</rdfs:label>
+        <rdfs:comment>Mereological part-of relationship. Transitive and reflexive.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- refines: Requirement -> Requirement (transitive) -->
+    <owl:ObjectProperty rdf:about="&rflp;refines">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label>refines</rdfs:label>
+        <rdfs:comment>Indicates that a requirement refines another requirement. Transitive.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&rflp;Requirement"/>
+    </owl:ObjectProperty>
+
+    <!-- allocatedToLogical: derived via property chain -->
+    <owl:ObjectProperty rdf:about="&rflp;allocatedToLogical">
+        <rdfs:label>allocated to logical</rdfs:label>
+        <rdfs:comment>Composite relationship: satisfies o allocatedTo. Traces from a function's satisfied requirement through to the allocated logical element.</rdfs:comment>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;satisfies"/>
+            <rdf:Description rdf:about="&rflp;allocatedTo"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+
+    <!-- implementedByPhysical: derived via property chain -->
+    <owl:ObjectProperty rdf:about="&rflp;implementedByPhysical">
+        <rdfs:label>implemented by physical</rdfs:label>
+        <rdfs:comment>Composite relationship: allocatedTo o implementedBy. Traces from function allocation through logical to physical.</rdfs:comment>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;allocatedTo"/>
+            <rdf:Description rdf:about="&rflp;implementedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+
+    <!-- =========================================== -->
+    <!-- Data Properties                             -->
+    <!-- =========================================== -->
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasName">
+        <rdfs:label>has name</rdfs:label>
+        <rdfs:comment>The name of a systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasIdentifier">
+        <rdfs:label>has identifier</rdfs:label>
+        <rdfs:comment>A unique identifier for a systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasDescription">
+        <rdfs:label>has description</rdfs:label>
+        <rdfs:comment>A textual description of a systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasPriority">
+        <rdfs:label>has priority</rdfs:label>
+        <rdfs:comment>The priority level of a requirement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasStatus">
+        <rdfs:label>has status</rdfs:label>
+        <rdfs:comment>The current status of a systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasVersion">
+        <rdfs:label>has version</rdfs:label>
+        <rdfs:comment>The version of a systems engineering entity.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasRationale">
+        <rdfs:label>has rationale</rdfs:label>
+        <rdfs:comment>The rationale behind a requirement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&rflp;hasWeight">
+        <rdfs:label>has weight</rdfs:label>
+        <rdfs:comment>A numeric weight assigned to a requirement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&rflp;Requirement"/>
+        <rdfs:range rdf:resource="&xsd;decimal"/>
+    </owl:DatatypeProperty>
+
+    <!-- =========================================== -->
+    <!-- Classes: Top-Level                          -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;SystemsEngineeringEntity">
+        <rdfs:label>Systems Engineering Entity</rdfs:label>
+        <rdfs:comment>Top-level class for all entities in the RFLP systems engineering ontology.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Requirement Domain (R)             -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Requirement">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Requirement</rdfs:label>
+        <rdfs:comment>A statement that identifies a product or process operational, functional, or design characteristic or constraint, which is unambiguous and testable or measurable.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;StakeholderRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Stakeholder Requirement</rdfs:label>
+        <rdfs:comment>A requirement expressed by a stakeholder in their terms, describing needs or expectations.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;SystemRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>System Requirement</rdfs:label>
+        <rdfs:comment>A requirement that specifies what the system must do or how well it must perform.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;DerivedRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <!-- DerivedRequirement: Requirement that is derived from another requirement -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&rflp;derivedFrom"/>
+                <owl:someValuesFrom rdf:resource="&rflp;Requirement"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label>Derived Requirement</rdfs:label>
+        <rdfs:comment>A requirement that is derived from one or more other requirements through analysis or decomposition.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;FunctionalRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Functional Requirement</rdfs:label>
+        <rdfs:comment>A requirement that specifies a function that the system or system component must perform.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;PerformanceRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Performance Requirement</rdfs:label>
+        <rdfs:comment>A requirement that specifies a performance characteristic the system must achieve.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InterfaceRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Interface Requirement</rdfs:label>
+        <rdfs:comment>A requirement that specifies an interface characteristic of the system.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;DesignConstraint">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Design Constraint</rdfs:label>
+        <rdfs:comment>A requirement that constrains the design solution space.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;QualityRequirement">
+        <rdfs:subClassOf rdf:resource="&rflp;Requirement"/>
+        <rdfs:label>Quality Requirement</rdfs:label>
+        <rdfs:comment>A non-functional requirement that specifies a quality attribute of the system (e.g., reliability, maintainability).</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Functional Domain (F)              -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Function">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Function</rdfs:label>
+        <rdfs:comment>An action or activity that transforms inputs to outputs to achieve a purpose.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;SystemFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>System Function</rdfs:label>
+        <rdfs:comment>A top-level function of the system of interest.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;SubFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <!-- SubFunction: a function that is a sub-function of another function -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&rflp;partOf"/>
+                <owl:someValuesFrom rdf:resource="&rflp;Function"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label>Sub-Function</rdfs:label>
+        <rdfs:comment>A function that is part of a larger function decomposition.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InputFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>Input Function</rdfs:label>
+        <rdfs:comment>A function that receives input flows from the environment or other functions.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;OutputFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>Output Function</rdfs:label>
+        <rdfs:comment>A function that produces output flows to the environment or other functions.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;TransformFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>Transform Function</rdfs:label>
+        <rdfs:comment>A function that transforms its inputs into outputs.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;ControlFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>Control Function</rdfs:label>
+        <rdfs:comment>A function that controls or regulates the behavior of other functions or elements.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InterfaceFunction">
+        <rdfs:subClassOf rdf:resource="&rflp;Function"/>
+        <rdfs:label>Interface Function</rdfs:label>
+        <rdfs:comment>A function that manages the interface between system elements.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Logical Domain (L)                 -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;LogicalElement">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Logical Element</rdfs:label>
+        <rdfs:comment>An abstract, technology-independent element in the logical architecture.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalComponent">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:label>Logical Component</rdfs:label>
+        <rdfs:comment>A component in the logical architecture that realizes one or more functions.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalInterface">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:subClassOf rdf:resource="&rflp;Interface"/>
+        <rdfs:label>Logical Interface</rdfs:label>
+        <rdfs:comment>An interface defined at the logical architecture level.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalPort">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:subClassOf rdf:resource="&rflp;Port"/>
+        <rdfs:label>Logical Port</rdfs:label>
+        <rdfs:comment>A port on a logical element through which flows pass.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalConnection">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:label>Logical Connection</rdfs:label>
+        <rdfs:comment>A connection between logical elements or ports in the logical architecture.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalArchitecture">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:label>Logical Architecture</rdfs:label>
+        <rdfs:comment>The overall logical architecture composed of logical components, interfaces, and connections.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;LogicalBlock">
+        <rdfs:subClassOf rdf:resource="&rflp;LogicalElement"/>
+        <rdfs:label>Logical Block</rdfs:label>
+        <rdfs:comment>A block in the logical architecture representing a grouping of logical functionality.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Physical Domain (P)                -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;PhysicalElement">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Physical Element</rdfs:label>
+        <rdfs:comment>A tangible, technology-specific element in the physical architecture.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;PhysicalComponent">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalElement"/>
+        <rdfs:label>Physical Component</rdfs:label>
+        <rdfs:comment>A component in the physical architecture that implements logical elements.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Assembly">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalComponent"/>
+        <!-- Assembly: a physical component that has sub-components -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&rflp;hasSubComponent"/>
+                <owl:someValuesFrom rdf:resource="&rflp;PhysicalComponent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label>Assembly</rdfs:label>
+        <rdfs:comment>A physical component that is composed of other physical components.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Part">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalComponent"/>
+        <rdfs:label>Part</rdfs:label>
+        <rdfs:comment>An indivisible physical component at the lowest level of the physical decomposition.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;PhysicalInterface">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalElement"/>
+        <rdfs:subClassOf rdf:resource="&rflp;Interface"/>
+        <rdfs:label>Physical Interface</rdfs:label>
+        <rdfs:comment>An interface defined at the physical architecture level.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;PhysicalPort">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalElement"/>
+        <rdfs:subClassOf rdf:resource="&rflp;Port"/>
+        <rdfs:label>Physical Port</rdfs:label>
+        <rdfs:comment>A port on a physical element through which physical flows pass.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;PhysicalConnection">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalElement"/>
+        <rdfs:label>Physical Connection</rdfs:label>
+        <rdfs:comment>A physical connection between physical elements or ports.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;HardwareComponent">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalComponent"/>
+        <rdfs:label>Hardware Component</rdfs:label>
+        <rdfs:comment>A physical component implemented in hardware.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;SoftwareComponent">
+        <rdfs:subClassOf rdf:resource="&rflp;PhysicalComponent"/>
+        <rdfs:label>Software Component</rdfs:label>
+        <rdfs:comment>A physical component implemented in software.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Stakeholder                        -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Stakeholder">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Stakeholder</rdfs:label>
+        <rdfs:comment>An individual, group, or organization that has an interest in the system.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: System                             -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;System">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>System</rdfs:label>
+        <rdfs:comment>A combination of interacting elements organized to achieve one or more stated purposes.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;SystemOfInterest">
+        <rdfs:subClassOf rdf:resource="&rflp;System"/>
+        <!-- SystemOfInterest has requirements that are SystemRequirements -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&rflp;hasRequirement"/>
+                <owl:someValuesFrom rdf:resource="&rflp;SystemRequirement"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label>System of Interest</rdfs:label>
+        <rdfs:comment>The system whose life cycle is under consideration in the systems engineering process.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;EnablingSystem">
+        <rdfs:subClassOf rdf:resource="&rflp;System"/>
+        <rdfs:label>Enabling System</rdfs:label>
+        <rdfs:comment>A system that supports the system of interest during its life cycle (e.g., test systems, manufacturing systems).</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Verification                       -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Verification">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Verification</rdfs:label>
+        <rdfs:comment>An activity to confirm that a requirement is met through objective evidence.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;TestCase">
+        <rdfs:subClassOf rdf:resource="&rflp;Verification"/>
+        <rdfs:label>Test Case</rdfs:label>
+        <rdfs:comment>Verification through testing to demonstrate compliance with requirements.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;AnalysisCase">
+        <rdfs:subClassOf rdf:resource="&rflp;Verification"/>
+        <rdfs:label>Analysis Case</rdfs:label>
+        <rdfs:comment>Verification through analysis, modeling, or simulation.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InspectionCase">
+        <rdfs:subClassOf rdf:resource="&rflp;Verification"/>
+        <rdfs:label>Inspection Case</rdfs:label>
+        <rdfs:comment>Verification through visual or physical inspection.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;DemonstrationCase">
+        <rdfs:subClassOf rdf:resource="&rflp;Verification"/>
+        <rdfs:label>Demonstration Case</rdfs:label>
+        <rdfs:comment>Verification through demonstration of system operation.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Design Artifact                    -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;DesignArtifact">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Design Artifact</rdfs:label>
+        <rdfs:comment>An artifact produced during the systems engineering design process.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Model">
+        <rdfs:subClassOf rdf:resource="&rflp;DesignArtifact"/>
+        <rdfs:label>Model</rdfs:label>
+        <rdfs:comment>A representation of a system or its aspects used for analysis, design, or communication.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Document">
+        <rdfs:subClassOf rdf:resource="&rflp;DesignArtifact"/>
+        <rdfs:label>Document</rdfs:label>
+        <rdfs:comment>A textual or graphical design artifact.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Specification">
+        <rdfs:subClassOf rdf:resource="&rflp;DesignArtifact"/>
+        <rdfs:label>Specification</rdfs:label>
+        <rdfs:comment>A document that specifies requirements, design, or other characteristics of the system.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Interface                          -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Interface">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Interface</rdfs:label>
+        <rdfs:comment>A shared boundary across which two or more system elements exchange flows.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;FunctionalInterface">
+        <rdfs:subClassOf rdf:resource="&rflp;Interface"/>
+        <rdfs:label>Functional Interface</rdfs:label>
+        <rdfs:comment>An interface defined at the functional architecture level.</rdfs:comment>
+    </owl:Class>
+
+    <!-- LogicalInterface and PhysicalInterface are defined in their respective domains above
+         with multiple superclasses (shared with LogicalElement/PhysicalElement and Interface) -->
+
+    <!-- =========================================== -->
+    <!-- Classes: Flow                               -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Flow">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Flow</rdfs:label>
+        <rdfs:comment>Something that flows between system elements through interfaces and ports.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;EnergyFlow">
+        <rdfs:subClassOf rdf:resource="&rflp;Flow"/>
+        <rdfs:label>Energy Flow</rdfs:label>
+        <rdfs:comment>A flow of energy between system elements.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;MaterialFlow">
+        <rdfs:subClassOf rdf:resource="&rflp;Flow"/>
+        <rdfs:label>Material Flow</rdfs:label>
+        <rdfs:comment>A flow of material between system elements.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InformationFlow">
+        <rdfs:subClassOf rdf:resource="&rflp;Flow"/>
+        <rdfs:label>Information Flow</rdfs:label>
+        <rdfs:comment>A flow of information between system elements.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Port                               -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Port">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Port</rdfs:label>
+        <rdfs:comment>A point of interaction on an element through which flows enter or leave.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;InputPort">
+        <rdfs:subClassOf rdf:resource="&rflp;Port"/>
+        <rdfs:label>Input Port</rdfs:label>
+        <rdfs:comment>A port through which flows enter an element.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;OutputPort">
+        <rdfs:subClassOf rdf:resource="&rflp;Port"/>
+        <rdfs:label>Output Port</rdfs:label>
+        <rdfs:comment>A port through which flows leave an element.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Behavior                           -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;Behavior">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Behavior</rdfs:label>
+        <rdfs:comment>A behavioral specification describing the dynamic aspects of a system element.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;State">
+        <rdfs:subClassOf rdf:resource="&rflp;Behavior"/>
+        <rdfs:label>State</rdfs:label>
+        <rdfs:comment>A condition or situation during the life of an element during which it satisfies some condition or performs some activity.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Transition">
+        <rdfs:subClassOf rdf:resource="&rflp;Behavior"/>
+        <rdfs:label>Transition</rdfs:label>
+        <rdfs:comment>A change from one state to another, triggered by an event or condition.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&rflp;Mode">
+        <rdfs:subClassOf rdf:resource="&rflp;Behavior"/>
+        <rdfs:label>Mode</rdfs:label>
+        <rdfs:comment>An operational mode representing a set of active states and available transitions.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Classes: Traceability Link                  -->
+    <!-- =========================================== -->
+
+    <owl:Class rdf:about="&rflp;TraceabilityLink">
+        <rdfs:subClassOf rdf:resource="&rflp;SystemsEngineeringEntity"/>
+        <rdfs:label>Traceability Link</rdfs:label>
+        <rdfs:comment>An explicit link that records a traceability relationship between systems engineering entities across RFLP domains.</rdfs:comment>
+    </owl:Class>
+
+    <!-- =========================================== -->
+    <!-- Disjoint Class Axioms                       -->
+    <!-- =========================================== -->
+
+    <!-- The top-level RFLP domains and supporting concepts are pairwise disjoint -->
+    <!-- Using DisjointClasses (EL-allowed) for the main domain categories -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;Requirement"/>
+            <rdf:Description rdf:about="&rflp;Function"/>
+            <rdf:Description rdf:about="&rflp;Stakeholder"/>
+            <rdf:Description rdf:about="&rflp;System"/>
+            <rdf:Description rdf:about="&rflp;Verification"/>
+            <rdf:Description rdf:about="&rflp;DesignArtifact"/>
+            <rdf:Description rdf:about="&rflp;Flow"/>
+            <rdf:Description rdf:about="&rflp;Behavior"/>
+            <rdf:Description rdf:about="&rflp;TraceabilityLink"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Requirement subtypes are disjoint (excluding DerivedRequirement which can overlap) -->
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;StakeholderRequirement"/>
+            <rdf:Description rdf:about="&rflp;FunctionalRequirement"/>
+            <rdf:Description rdf:about="&rflp;PerformanceRequirement"/>
+            <rdf:Description rdf:about="&rflp;InterfaceRequirement"/>
+            <rdf:Description rdf:about="&rflp;DesignConstraint"/>
+            <rdf:Description rdf:about="&rflp;QualityRequirement"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Verification method subtypes are disjoint -->
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;TestCase"/>
+            <rdf:Description rdf:about="&rflp;AnalysisCase"/>
+            <rdf:Description rdf:about="&rflp;InspectionCase"/>
+            <rdf:Description rdf:about="&rflp;DemonstrationCase"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Flow subtypes are disjoint -->
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;EnergyFlow"/>
+            <rdf:Description rdf:about="&rflp;MaterialFlow"/>
+            <rdf:Description rdf:about="&rflp;InformationFlow"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Port subtypes are disjoint -->
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;InputPort"/>
+            <rdf:Description rdf:about="&rflp;OutputPort"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- HardwareComponent and SoftwareComponent are disjoint -->
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="&rflp;HardwareComponent"/>
+            <rdf:Description rdf:about="&rflp;SoftwareComponent"/>
+        </owl:members>
+    </rdf:Description>
+
+</rdf:RDF>
